@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Mobile Detail | Noire Mobile Detailing</title>
+  <meta name="description" content="Request a quote from Noire Mobile Detailing for mobile detailing, ceramic coating, paint correction, paint protection, monthly plans, or fleet detailing around Bloomsburg, PA.">
+  <link rel="canonical" href="https://noiremobiledetailing.com/booking.html">
+  <link rel="icon" type="image/png" href="assets/noire-icon.png">
+  <link rel="apple-touch-icon" href="assets/noire-icon.png">
+  <meta property="og:title" content="Book Noire Mobile Detailing">
+  <meta property="og:description" content="Text Noire for a mobile detailing quote in Bloomsburg and nearby PA areas.">
+  <meta property="og:image" content="https://noiremobiledetailing.com/assets/noire-share-preview.png">
+  <meta property="og:url" content="https://noiremobiledetailing.com/booking.html">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Main navigation">
+      <a class="logo" href="index.html">Noire<span>.</span></a>
+      <div class="nav-links">
+        <a href="packages.html">Packages</a>
+        <a href="paint-protection.html">Ceramic</a>
+        <a href="index.html#addons">Add-ons</a>
+        <a href="monthly-plans.html">Monthly Plans</a>
+        <a class="nav-cta" href="sms:+15705208858?body=Hi%20Noire%2C%20I%20want%20a%20detail%20quote.%20My%20vehicle%20is%3A%20">Text</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="booking-hero">
+      <div>
+        <p class="eyebrow">Text Quote</p>
+        <h1>Text Noire for a detail quote.</h1>
+        <p>
+          Answer what you know, pick a preferred schedule, then open a text to 570-520-8858.
+          Bigger vehicles and add-ons update the estimate before the message opens.
+        </p>
+      </div>
+      <aside class="booking-note">
+        <h2>Fastest way to reach Noire</h2>
+        <ul>
+          <li>Text first for the quickest response</li>
+          <li>Include your town or exact area</li>
+          <li>Mention pet hair, stains, odors, or heavy trash</li>
+          <li>Share your preferred day or time window</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="section booking-layout">
+      <form id="quoteForm" class="quote-form">
+        <div class="form-intro">
+          <p class="eyebrow">Build Text</p>
+          <h2>Choose service, size, add-ons, and schedule.</h2>
+          <p>This builds a text message and a starting estimate. Final price still gets confirmed with you before booking.</p>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Name
+            <input type="text" name="name" autocomplete="name" placeholder="Your name">
+          </label>
+          <label>
+            Phone
+            <input type="tel" name="phone" autocomplete="tel" placeholder="Your phone number">
+          </label>
+          <label>
+            Town / Location
+            <input type="text" name="location" autocomplete="address-level2" placeholder="Bloomsburg, Danville, Berwick...">
+          </label>
+          <label>
+            Vehicle
+            <input type="text" name="vehicle" placeholder="Year, make, model, size">
+          </label>
+          <label>
+            Vehicle Size
+            <select name="vehicleSize" id="vehicleSizeSelect">
+              <option value="sedan">Sedan / Small Car</option>
+              <option value="small-suv">Small SUV / Crossover</option>
+              <option value="large-suv">Truck / Jeep / Large SUV</option>
+              <option value="xl">XL / 3-Row / Minivan</option>
+            </select>
+          </label>
+          <label>
+            Service Wanted
+            <select name="service" id="serviceSelect">
+              <option value="Not sure yet">Not sure yet</option>
+              <option value="Standard Detail">Standard Detail</option>
+              <option value="Premium Detail">Premium Detail</option>
+              <option value="Interior Only">Interior Only</option>
+              <option value="Exterior Only">Exterior Only</option>
+              <option value="Ceramic Coating">Ceramic Coating - Not Sure Which</option>
+              <option value="3-Year Ceramic Coating">3-Year Ceramic Coating</option>
+              <option value="5-Year Ceramic Coating">5-Year Ceramic Coating</option>
+              <option value="8-Year Ceramic Coating">8-Year Ceramic Coating</option>
+              <option value="Paint Correction">Paint Correction</option>
+              <option value="Paint Correction + Wax">Paint Correction + Wax</option>
+              <option value="Paint Correction + Ceramic Coating">Paint Correction + Ceramic Coating</option>
+              <option value="Wax Protection">Wax Protection</option>
+              <option value="Paint Protection Detail">Paint Protection Detail</option>
+              <option value="Once-a-Month Plan">Once-a-Month Plan</option>
+              <option value="Twice-a-Month Plan">Twice-a-Month Plan</option>
+              <option value="Monthly Plan">Monthly Plan</option>
+              <option value="Fleet Detailing">Fleet Detailing</option>
+            </select>
+          </label>
+          <label>
+            Vehicle Condition
+            <select name="condition">
+              <option value="Light maintenance clean">Light maintenance clean</option>
+              <option value="Normal everyday dirt">Normal everyday dirt</option>
+              <option value="Heavy dirt or stains">Heavy dirt or stains</option>
+              <option value="Pet hair">Pet hair</option>
+              <option value="Odor issue">Odor issue</option>
+              <option value="Heavy reset needed">Heavy reset needed</option>
+            </select>
+          </label>
+          <label>
+            Preferred Date <span class="label-note">Optional</span>
+            <input type="date" name="preferredDate">
+          </label>
+          <label>
+            Time Window
+            <select name="timeWindow">
+              <option value="Any time">Any time</option>
+              <option value="Morning">Morning</option>
+              <option value="Afternoon">Afternoon</option>
+              <option value="Evening">Evening</option>
+              <option value="Weekend">Weekend</option>
+            </select>
+          </label>
+        </div>
+
+        <details class="addon-dropdown" id="addonDropdown">
+          <summary>
+            <span>Add-ons</span>
+            <strong id="addonSummaryCount">0 selected</strong>
+          </summary>
+          <div class="addon-picker">
+            <label class="check-option">
+              <input type="checkbox" name="addons" value="Pet Hair Removal" data-min="30" data-max="60">
+              <span>Pet Hair Removal <strong>$30+</strong></span>
+            </label>
+            <label class="check-option">
+              <input type="checkbox" name="addons" value="Seat Shampoo" data-min="40" data-max="70">
+              <span>Seat Shampoo <strong>$40+</strong></span>
+            </label>
+            <label class="check-option">
+              <input type="checkbox" name="addons" value="Carpet Shampoo" data-min="40" data-max="70">
+              <span>Carpet Shampoo <strong>$40+</strong></span>
+            </label>
+            <label class="check-option">
+              <input type="checkbox" name="addons" value="Clay Bar Treatment" data-min="50" data-max="75">
+              <span>Clay Bar Treatment <strong>$50+</strong></span>
+            </label>
+            <label class="check-option">
+              <input type="checkbox" name="addons" value="Engine Bay Cleaning" data-min="50" data-max="80">
+              <span>Engine Bay Cleaning <strong>$50+</strong></span>
+            </label>
+            <label class="check-option">
+              <input type="checkbox" name="addons" value="Ceramic Spray Sealant" data-min="30" data-max="50">
+              <span>Ceramic Spray Sealant <strong>$30+</strong></span>
+            </label>
+            <label class="check-option">
+              <input type="checkbox" name="addons" value="Paint Decontamination" data-min="50" data-max="90">
+              <span>Paint Decontamination <strong>$50+</strong></span>
+            </label>
+            <label class="check-option">
+              <input type="checkbox" name="addons" value="Ceramic Coating Quote" data-min="0" data-max="0">
+              <span>Ceramic Coating <strong>Quote</strong></span>
+            </label>
+            <label class="check-option">
+              <input type="checkbox" name="addons" value="Paint Correction Quote" data-min="0" data-max="0">
+              <span>Paint Correction <strong>Quote</strong></span>
+            </label>
+            <label class="check-option">
+              <input type="checkbox" name="addons" value="Headlight Restoration" data-min="40" data-max="70">
+              <span>Headlight Restoration <strong>$40+</strong></span>
+            </label>
+            <label class="check-option">
+              <input type="checkbox" name="addons" value="Odor Elimination" data-min="30" data-max="70">
+              <span>Odor Elimination <strong>$30+</strong></span>
+            </label>
+          </div>
+        </details>
+
+        <div class="quote-preview" aria-live="polite">
+          <div>
+            <p class="eyebrow">Starting Estimate</p>
+            <strong id="estimateRange">$130-$160+</strong>
+            <span id="estimateNote">Final price is confirmed by text.</span>
+          </div>
+          <div>
+            <p class="eyebrow">Schedule Request</p>
+            <strong id="scheduleSummary">Any date, any time</strong>
+            <span>Customer still confirms the appointment with you by text.</span>
+          </div>
+        </div>
+
+        <label>
+          Extra Notes
+          <textarea name="notes" rows="5" placeholder="Tell me anything important about the vehicle, parking, water access, stains, odors, or what you want done."></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button class="button button-primary" type="button" id="textQuoteBtn">Text Quote</button>
+          <button class="button button-secondary" type="button" id="emailQuoteBtn">Email Quote</button>
+          <a class="button button-secondary" href="assets/noire-contact.vcf" download>Save Contact</a>
+          <button class="button button-ghost" type="button" id="copyQuoteBtn">Copy Message</button>
+          <button class="button button-ghost" type="button" id="callQuoteBtn">Call Noire</button>
+        </div>
+
+        <p id="copyStatus" class="copy-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <aside class="booking-sidebar">
+        <div class="sidebar-card">
+          <h2>Direct Contact</h2>
+          <p><strong>Text:</strong> <a href="sms:+15705208858?body=Hi%20Noire%2C%20I%20want%20a%20detail%20quote.%20My%20vehicle%20is%3A%20">570-520-8858</a></p>
+          <p><strong>Call:</strong> <a href="tel:+15705208858">570-520-8858</a></p>
+          <p><strong>Email:</strong> <a href="mailto:noiremobiledetailing@gmail.com">noiremobiledetailing@gmail.com</a></p>
+          <a class="inline-link" href="assets/noire-contact.vcf" download>Save contact</a>
+        </div>
+        <div class="sidebar-card">
+          <h2>How it sends</h2>
+          <p>The text button opens the customer's texting app with your number and quote details filled in. They press send, then you can ask for photos if needed.</p>
+        </div>
+        <div class="sidebar-card">
+          <h2>Service Area</h2>
+          <p>Bloomsburg, Danville, Berwick, Lewisburg, Selinsgrove, Sunbury, and nearby PA areas.</p>
+        </div>
+        <div class="sidebar-card">
+          <h2>Protection Quotes</h2>
+          <p>Ceramic coating, paint correction, and correction + wax can be quoted after vehicle size, paint condition, and prep needs are confirmed.</p>
+          <a class="inline-link" href="paint-protection.html">View protection info</a>
+        </div>
+        <div class="sidebar-card">
+          <h2>Popular Choice</h2>
+          <p>The Standard Detail starts at $130+ and is the best first detail for most vehicles.</p>
+          <a class="inline-link" href="packages.html">Compare packages</a>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <a class="logo" href="index.html">Noire<span>.</span></a>
+      <p>Cleaner. Shinier. Noire.</p>
+    </div>
+    <div>
+      <p><strong>Phone:</strong> <a href="tel:+15705208858">570-520-8858</a></p>
+      <p><strong>Email:</strong> <a href="mailto:noiremobiledetailing@gmail.com">noiremobiledetailing@gmail.com</a></p>
+    </div>
+    <div>
+      <p><strong>Service Area:</strong> Bloomsburg, Danville, Berwick, Lewisburg, Selinsgrove, Sunbury, and nearby PA areas.</p>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky-cta" aria-label="Quick contact actions">
+    <a href="sms:+15705208858?body=Hi%20Noire%2C%20I%20want%20a%20detail%20quote.%20My%20vehicle%20is%3A%20">Text</a>
+    <a href="#quoteForm">Quote</a>
+    <a href="assets/noire-contact.vcf" download>Save</a>
+  </div>
+
+  <script src="booking.js?v=2"></script>
+</body>
+</html>
