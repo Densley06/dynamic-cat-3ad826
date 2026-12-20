@@ -1892,15 +1892,17 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 .action-icon { flex-shrink:0; vertical-align:middle; }
 .home-page .hero-actions .button { display:inline-flex; align-items:center; justify-content:center; gap:8px; }
 
-/* A single contact card keeps the phone and email together. */
-.home-page .hero-direct-contact {
-  padding:16px 18px; border:1px solid rgba(255,255,255,.16);
-  border-radius:14px; background:rgba(255,255,255,.035);
-  width:fit-content; max-width:100%;
+/* Separate phone and email contact cards. */
+.home-page .hero-direct-contact { display:flex; flex-direction:column; align-items:flex-start; gap:10px; max-width:100%; }
+.home-page .hero-phone-card,.home-page .hero-direct-contact .hero-email {
+  padding:14px 16px; border:1px solid rgba(255,255,255,.16);
+  border-radius:14px; background:rgba(255,255,255,.035); max-width:100%;
 }
-.home-page .hero-direct-contact .hero-email { overflow-wrap:anywhere; min-width:0; }
+.home-page .hero-phone-card { display:flex; align-items:center; flex-wrap:wrap; gap:10px 14px; }
+.home-page .hero-direct-contact .hero-email { display:block; flex-basis:auto; min-width:0; overflow-wrap:anywhere; }
 @media(max-width:620px) {
-  .home-page .hero-direct-contact { width:100%; padding:14px 16px; gap:10px; }
+  .home-page .hero-direct-contact { width:100%; padding:0; }
+  .home-page .hero-phone-card,.home-page .hero-direct-contact .hero-email { width:100%; }
 }
 
 /* Make the mobile review dropdown obvious. */
