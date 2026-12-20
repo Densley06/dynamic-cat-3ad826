@@ -1902,3 +1902,16 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 @media(max-width:620px) {
   .home-page .hero-direct-contact { width:100%; padding:14px 16px; gap:10px; }
 }
+
+/* Make the mobile review dropdown obvious. */
+@media(max-width:620px) {
+  .customer-reviews > summary { display:flex; align-items:center; flex-wrap:wrap; gap:8px; list-style:none; }
+  .customer-reviews > summary::-webkit-details-marker { display:none; }
+  .customer-reviews > summary::after {
+    content:""; width:9px; height:9px; margin:0 5px 4px auto;
+    border-right:2px solid var(--muted); border-bottom:2px solid var(--muted);
+    transform:rotate(45deg); transition:transform .18s ease;
+  }
+  .customer-reviews[open] > summary::after { transform:rotate(225deg); margin-bottom:-4px; }
+  .customer-reviews > summary .review-stars { font-size:.8rem; margin-left:0; }
+}
