@@ -1814,7 +1814,7 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 .gallery-photo,.gallery-card,.gallery-card img,.comparison-card,.comparison-card img,.hero-brand-panel img { border-radius:var(--radius-photo); }
 .proof-strip { border-radius:var(--radius-card); overflow:hidden; }
 
-/* Center the gallery title and Google rating together. */
-.gallery-heading { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:14px 22px; text-align:center; }
+/* Align the gallery title and Google rating to the left. */
+.gallery-heading { display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:14px 22px; text-align:left; }
 .gallery-heading h1 { margin:0; }
 .gallery-heading .google-proof { margin:0; }
