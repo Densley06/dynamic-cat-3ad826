@@ -1818,3 +1818,60 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 .gallery-heading { display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:14px 22px; text-align:left; }
 .gallery-heading h1 { margin:0; }
 .gallery-heading .google-proof { margin:0; }
+
+/* Compact mobile navigation and progressive disclosure. */
+.site-menu > summary { display:none; }
+.package-inclusions > summary,.size-pricing > summary,.customer-reviews > summary {
+  cursor:pointer; font-weight:700; padding:12px 0; color:var(--text);
+}
+.package-inclusions > summary,.size-pricing > summary { display:none; }
+.customer-reviews > summary { font-size:1.5rem; list-style:none; }
+.customer-reviews > summary .review-stars { font-size:.9rem; margin-left:10px; }
+@media(max-width:620px) {
+  .nav-shell { flex-direction:row; align-items:center; flex-wrap:wrap; padding:16px 0; }
+  .site-menu { margin-left:auto; }
+  .site-menu > summary { display:flex; align-items:center; gap:10px; min-height:44px; padding:8px 13px; border:1px solid var(--line-soft); border-radius:9px; list-style:none; cursor:pointer; font-weight:700; }
+  .site-menu > summary::-webkit-details-marker { display:none; }
+  .site-menu[open] { flex-basis:100%; }
+  .site-menu[open] > summary { width:fit-content; margin-left:auto; }
+  .site-menu .nav-links { display:grid; grid-template-columns:1fr 1fr; gap:6px 12px; padding:12px 0 0; }
+  .site-menu .nav-links a { display:flex; align-items:center; min-height:44px; padding:10px; font-size:.78rem; }
+  .home-page .hero-home { padding:24px 0 12px; gap:0; }
+  .home-page .hero-brand-panel,.home-page .hero-copy > .eyebrow { display:none; }
+  .home-page .hero-home .hero-copy { display:flex; flex-direction:column; }
+  .home-page .hero-copy > .google-proof { position:static; top:auto; margin:0 0 18px; align-self:flex-start; }
+  .home-page h1 { font-size:clamp(2rem,8.4vw,3rem); line-height:1.08; margin:0 0 16px; }
+  .home-page .hero-text { font-size:1rem; margin:0 0 18px; }
+  .home-page .hero-direct-contact { order:2; margin-top:18px; gap:8px 12px; }
+  .home-page .hero-phone-number { font-size:1rem; }
+  .home-page .hero-phone-actions a { min-height:44px; display:inline-flex; align-items:center; }
+  .home-page .hero-email { font-size:.78rem; overflow-wrap:anywhere; }
+  .home-page .hero-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; margin:0; }
+  .home-page .hero-actions .button-primary { grid-column:1/-1; min-height:50px; }
+  .home-page .hero-actions .button-secondary,.home-page .hero-actions .button-ghost { min-height:44px; background:transparent; border:0; padding:8px 0; font-size:.85rem; text-decoration:underline; }
+  .home-page .section { padding-top:28px; padding-bottom:28px; }
+  .home-page .section-heading h2,.home-page .split-section h2,.home-page .contact-band h2 { font-size:1.65rem; line-height:1.2; }
+  .home-page .package-card { padding:20px; }
+  .home-page .package-card .best-for { font-size:.92rem; }
+  .package-inclusions > summary,.size-pricing > summary { display:list-item; min-height:44px; }
+  .size-pricing { margin-top:18px; border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); }
+  .size-pricing .vehicle-pricing-heading { display:none; }
+  .size-pricing .pricing-grid { grid-template-columns:1fr 1fr; gap:10px; }
+  .size-pricing .price-card { padding:14px; }
+  .size-pricing .price-card h3 { font-size:.8rem; }
+  .size-pricing .price-card p { font-size:.85rem; }
+  .home-page .package-note { font-size:.78rem; }
+  .home-page .package-page-action { gap:8px; }
+  .home-page .package-page-action .button-secondary,.home-page .split-actions .button-secondary,.home-page .contact-band { display:none; }
+  .home-page .gallery-preview-section { padding-top:10px; }
+  .home-page .gallery-peek { width:100%; }
+  .customer-reviews { border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); }
+  .customer-reviews > summary { display:list-item; font-size:1.1rem; padding:16px 0; }
+  .customer-reviews .review-grid { padding-top:12px; }
+  .customer-reviews .review-bottom { margin-bottom:20px; }
+  .home-page .mobile-sticky-cta { display:none; }
+  .home-page { padding-bottom:0; }
+  .site-footer { font-size:.85rem; overflow-wrap:anywhere; }
+  .footer-contact { gap:8px; }
+  .footer-contact a { min-height:44px; display:flex; align-items:center; }
+}
