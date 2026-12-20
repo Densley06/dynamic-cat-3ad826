@@ -1875,3 +1875,19 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
   .footer-contact { gap:8px; }
   .footer-contact a { min-height:44px; display:flex; align-items:center; }
 }
+
+/* Keep secondary homepage actions clear and easy to tap. */
+@media(max-width:620px) {
+  .home-page .hero-actions .button-secondary,
+  .home-page .hero-actions .button-ghost {
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    min-height:48px; padding:10px 12px; border:1px solid rgba(255,255,255,.16);
+    border-radius:12px; background:rgba(255,255,255,.035);
+    color:var(--text); text-decoration:none; font-size:.85rem;
+  }
+  .home-page .hero-actions .button-secondary:hover,
+  .home-page .hero-actions .button-ghost:hover { background:rgba(255,255,255,.075); border-color:var(--blue-bright); }
+}
+
+.action-icon { flex-shrink:0; vertical-align:middle; }
+.home-page .hero-actions .button { display:inline-flex; align-items:center; justify-content:center; gap:8px; }
