@@ -1891,3 +1891,14 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 
 .action-icon { flex-shrink:0; vertical-align:middle; }
 .home-page .hero-actions .button { display:inline-flex; align-items:center; justify-content:center; gap:8px; }
+
+/* A single contact card keeps the phone and email together. */
+.home-page .hero-direct-contact {
+  padding:16px 18px; border:1px solid rgba(255,255,255,.16);
+  border-radius:14px; background:rgba(255,255,255,.035);
+  width:fit-content; max-width:100%;
+}
+.home-page .hero-direct-contact .hero-email { overflow-wrap:anywhere; min-width:0; }
+@media(max-width:620px) {
+  .home-page .hero-direct-contact { width:100%; padding:14px 16px; gap:10px; }
+}
