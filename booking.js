@@ -1,5 +1,5 @@
 (function () {
-  const businessPhone = "+15705208858";
+  const businessPhone = "+15704413637";
   const businessEmail = "noiremobiledetailing@gmail.com";
   const form = document.getElementById("quoteForm");
   const textButton = document.getElementById("textQuoteBtn");
@@ -23,22 +23,13 @@
 
   const rates = {
     "Standard Detail": {
-      sedan: [130, 160],
-      "small-suv": [145, 180],
-      "large-suv": [160, 210],
-      xl: [180, 240]
+      sedan: [150, 180], "small-suv": [165, 200], "large-suv": [180, 230], xl: [200, 260]
     },
     "Premium Detail": {
-      sedan: [200, 260],
-      "small-suv": [230, 300],
-      "large-suv": [250, 340],
-      xl: [300, 420]
+      sedan: [225, 285], "small-suv": [250, 320], "large-suv": [275, 365], xl: [325, 445]
     },
     "Interior Only": {
-      sedan: [80, 120],
-      "small-suv": [95, 145],
-      "large-suv": [110, 165],
-      xl: [130, 190]
+      sedan: [120, 160], "small-suv": [135, 180], "large-suv": [150, 200], xl: [175, 235]
     },
     "Exterior Only": {
       sedan: [60, 85],
@@ -124,10 +115,13 @@
     }));
   }
 
-  function getEstimate() {
+  function calculateEstimate() {
     const service = getValue("service");
     const size = getValue("vehicleSize") || "sedan";
 
+    if (service === "Custom Request") {
+      return { label: "Custom quote", note: "Describe what you need below. We’ll confirm the price before booking." };
+    }
     if (service === "Fleet Detailing") {
       return {
         label: "Custom fleet quote",
@@ -151,12 +145,12 @@
 
     if (service === "Not sure yet") {
       return {
-        label: "$130+",
+        label: "$150+",
         note: "Most first-time details land around Standard or Premium."
       };
     }
 
-    const base = rates[service] && rates[service][size] ? rates[service][size] : [130, 200];
+    const base = rates[service] && rates[service][size] ? rates[service][size] : [150, 225];
     const condition = conditionAdders[getValue("condition")] || [0, 0];
     const addonTotals = getSelectedAddons().reduce(
       (total, addon) => [total[0] + addon.min, total[1] + addon.max],
@@ -170,7 +164,7 @@
     if (!monthlyServices.has(service)) {
       return {
         label: money(low) + "+",
-        note: "Starting estimate only. Final price is confirmed by text."
+        note: "Starting estimate only. Final price and appointment confirmed by NOIRE."
       };
     }
 
@@ -178,8 +172,17 @@
       label: samePrice
         ? money(low) + (monthlyServices.has(service) ? "/mo" : "+")
         : money(low) + "-" + money(high) + "+",
-      note: "Starting estimate only. Final price is confirmed by text."
+      note: "Starting estimate only. Final price and appointment confirmed by NOIRE."
     };
+  }
+
+  function getEstimate() {
+    const estimate = calculateEstimate();
+    if (form.querySelector('input[data-custom="true"]:checked') && getValue("service") !== "Custom Request") {
+      estimate.label = estimate.label.replace(/\+$/, "") + " + custom quote";
+      estimate.note += " Custom work is additional and priced separately.";
+    }
+    return estimate;
   }
 
   function formatSchedule() {
@@ -204,12 +207,37 @@
     return readableDate + ", " + timeWindow.toLowerCase();
   }
 
+  const premiumIncluded = new Set(["Seat Shampoo", "Carpet Shampoo", "Clay Bar Treatment", "Ceramic Spray Sealant", "Odor Elimination"]);
   function updatePreview() {
+    const isPremium = getValue("service") === "Premium Detail";
+    form.querySelectorAll('input[name="addons"]').forEach(box => {
+      const included = isPremium && premiumIncluded.has(box.value);
+      box.disabled = included;
+      if (included) box.checked = false;
+      const label = box.closest("label").querySelector("strong");
+      if (!label.dataset.original) label.dataset.original = label.textContent;
+      label.textContent = included ? "Included" : label.dataset.original;
+    });
+    const service = getValue("service");
+    const help = {
+      "Not sure yet": "Not sure? We’ll help you choose.",
+      "Standard Detail": "Everyday interior + exterior cleaning. From $150 for sedans.",
+      "Premium Detail": "Deeper cleaning, extraction and upgraded protection. From $225 for sedans.",
+      "Interior Only": "Interior cleaning from $120 for sedans. Shampoo and extraction can be added.",
+      "Exterior Only": "Exterior wash, wheels and tires. From $60 for sedans.",
+      "Custom Request": "Describe what you need below.",
+      "Fleet Detailing": "Tell us about your vehicles in the optional notes.",
+      "Monthly Plan": "Maintenance pricing depends on vehicle size and visit frequency."
+    };
+    document.getElementById("packageHelp").textContent = !service ? "Choose the service you need above." : (help[service] || "We’ll confirm the right service and price with you.");
+    const customAddon = form.querySelector('input[data-custom="true"]');
+    const custom = service === "Custom Request" || (customAddon && customAddon.checked);
+    document.getElementById("customRequestFields").hidden = !custom;
     const estimate = getEstimate();
     const selectedAddons = getSelectedAddons();
     estimateRange.textContent = estimate.label;
     estimateNote.textContent = estimate.note;
-    scheduleSummary.textContent = formatSchedule();
+    if (scheduleSummary) scheduleSummary.textContent = formatSchedule();
     addonSummaryCount.textContent = selectedAddons.length === 1
       ? "1 selected"
       : selectedAddons.length + " selected";
@@ -232,6 +260,7 @@
       "Preferred schedule: " + formatSchedule(),
       "Website estimate: " + estimate.label,
       "Notes: " + (getValue("notes") || "None"),
+      (getValue("service") === "Custom Request" || form.querySelector('input[data-custom="true"]:checked')) ? "Custom request: " + (getValue("customRequest") || "Details to confirm") : "",
       "",
       "You can ask me for photos if needed."
     ];

@@ -26,7 +26,7 @@
         <a href="paint-protection.html">Ceramic</a>
         <a href="index.html#addons">Add-ons</a>
         <a href="monthly-plans.html">Monthly Plans</a>
-        <a class="nav-cta" href="sms:+15705208858?body=Hi%20Noire%2C%20I%20want%20a%20detail%20quote.%20My%20vehicle%20is%3A%20">Text</a>
+        <a class="nav-cta" href="sms:+15704413637?body=Hi%20Noire%2C%20I%20want%20a%20detail%20quote.%20My%20vehicle%20is%3A%20">Text</a>
       </div>
     </nav>
   </header>
@@ -37,7 +37,7 @@
         <p class="eyebrow">Text Quote</p>
         <h1>Text Noire for a detail quote.</h1>
         <p>
-          Answer what you know, pick a preferred schedule, then open a text to 570-520-8858.
+          Answer what you know, pick a preferred schedule, then open a text to 570-441-3637.
           Bigger vehicles and add-ons update the estimate before the message opens.
         </p>
       </div>
@@ -92,7 +92,7 @@
               <option value="Not sure yet">Not sure yet</option>
               <option value="Standard Detail">Standard Detail</option>
               <option value="Premium Detail">Premium Detail</option>
-              <option value="Interior Only">Interior Only</option>
+              <option value="Interior Only">Interior Only — from $120+</option>
               <option value="Exterior Only">Exterior Only</option>
               <option value="Ceramic Coating">Ceramic Coating - Not Sure Which</option>
               <option value="3-Year Ceramic Coating">3-Year Ceramic Coating</option>
@@ -107,6 +107,7 @@
               <option value="Twice-a-Month Plan">Twice-a-Month Plan</option>
               <option value="Monthly Plan">Monthly Plan</option>
               <option value="Fleet Detailing">Fleet Detailing</option>
+              <option value="Custom Request">Something else / Custom request</option>
             </select>
           </label>
           <label>
@@ -136,6 +137,7 @@
           </label>
         </div>
 
+        <p id="packageHelp" class="package-note" aria-live="polite"></p>
         <details class="addon-dropdown" id="addonDropdown">
           <summary>
             <span>Add-ons</span>
@@ -186,13 +188,15 @@
               <input type="checkbox" name="addons" value="Odor Elimination" data-min="30" data-max="70">
               <span>Odor Elimination <strong>$30+</strong></span>
             </label>
+            <label class="check-option"><input type="checkbox" name="addons" value="Something Else / Custom Request" data-min="0" data-max="0" data-custom="true"><span>Something Else <strong>By quote</strong></span></label>
           </div>
         </details>
 
+        <div id="customRequestFields" class="custom-request-fields" hidden><label>What else would you like done?<textarea name="customRequest" rows="3" placeholder="Describe the extra service or problem."></textarea></label><p class="package-note">Custom work is priced separately after we review the details.</p></div>
         <div class="quote-preview" aria-live="polite">
           <div>
             <p class="eyebrow">Starting Estimate</p>
-            <strong id="estimateRange">$130-$160+</strong>
+            <strong id="estimateRange">$150+</strong>
             <span id="estimateNote">Final price is confirmed by text.</span>
           </div>
           <div>
@@ -221,8 +225,8 @@
       <aside class="booking-sidebar">
         <div class="sidebar-card">
           <h2>Direct Contact</h2>
-          <p><strong>Text:</strong> <a href="sms:+15705208858?body=Hi%20Noire%2C%20I%20want%20a%20detail%20quote.%20My%20vehicle%20is%3A%20">570-520-8858</a></p>
-          <p><strong>Call:</strong> <a href="tel:+15705208858">570-520-8858</a></p>
+          <p><strong>Text:</strong> <a href="sms:+15704413637?body=Hi%20Noire%2C%20I%20want%20a%20detail%20quote.%20My%20vehicle%20is%3A%20">570-441-3637</a></p>
+          <p><strong>Call:</strong> <a href="tel:+15704413637">570-441-3637</a></p>
           <p><strong>Email:</strong> <a href="mailto:noiremobiledetailing@gmail.com">noiremobiledetailing@gmail.com</a></p>
           <a class="inline-link" href="assets/noire-contact.vcf" download>Save contact</a>
         </div>
@@ -241,7 +245,7 @@
         </div>
         <div class="sidebar-card">
           <h2>Popular Choice</h2>
-          <p>The Standard Detail starts at $130+ and is the best first detail for most vehicles.</p>
+          <p>The Standard Detail starts at $150+ and is the best first detail for most vehicles.</p>
           <a class="inline-link" href="packages.html">Compare packages</a>
         </div>
       </aside>
@@ -254,7 +258,7 @@
       <p>Cleaner. Shinier. Noire.</p>
     </div>
     <div>
-      <p><strong>Phone:</strong> <a href="tel:+15705208858">570-520-8858</a></p>
+      <p><strong>Phone:</strong> <a href="tel:+15704413637">570-441-3637</a></p>
       <p><strong>Email:</strong> <a href="mailto:noiremobiledetailing@gmail.com">noiremobiledetailing@gmail.com</a></p>
     </div>
     <div>
@@ -263,11 +267,11 @@
   </footer>
 
   <div class="mobile-sticky-cta" aria-label="Quick contact actions">
-    <a href="sms:+15705208858?body=Hi%20Noire%2C%20I%20want%20a%20detail%20quote.%20My%20vehicle%20is%3A%20">Text</a>
+    <a href="sms:+15704413637?body=Hi%20Noire%2C%20I%20want%20a%20detail%20quote.%20My%20vehicle%20is%3A%20">Text</a>
     <a href="#quoteForm">Quote</a>
     <a href="assets/noire-contact.vcf" download>Save</a>
   </div>
 
-  <script src="booking.js?v=2"></script>
+  <script src="booking.js?v=restored-20261216"></script>
 </body>
 </html>
