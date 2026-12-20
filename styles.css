@@ -1813,3 +1813,6 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 .badge { border-radius:6px; }
 .gallery-photo,.gallery-card,.gallery-card img,.comparison-card,.comparison-card img,.hero-brand-panel img { border-radius:var(--radius-photo); }
 .proof-strip { border-radius:var(--radius-card); overflow:hidden; }
+
+/* Customer reviews between gallery photo groups. */
+.gallery-reviews { margin:clamp(36px,7vw,72px) 0; }
