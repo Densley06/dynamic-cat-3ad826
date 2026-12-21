@@ -1917,3 +1917,16 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
   .customer-reviews[open] > summary::after { transform:rotate(225deg); margin-bottom:-4px; }
   .customer-reviews > summary .review-stars { font-size:.8rem; margin-left:0; }
 }
+
+/* Tap the phone number to choose a contact action. */
+.home-page .hero-phone-card.phone-dropdown { display:block; min-width:250px; }
+.phone-dropdown > summary { display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:44px; cursor:pointer; list-style:none; }
+.phone-dropdown > summary::-webkit-details-marker { display:none; }
+.phone-chevron { width:9px; height:9px; margin:0 4px 4px; border-right:2px solid var(--muted); border-bottom:2px solid var(--muted); transform:rotate(45deg); }
+.phone-dropdown[open] .phone-chevron { transform:rotate(225deg); margin-bottom:-4px; }
+.phone-dropdown-options { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding-top:14px; margin-top:10px; border-top:1px solid var(--line-soft); }
+.phone-dropdown-options a,.phone-dropdown-options button { display:flex; align-items:center; justify-content:center; min-height:44px; padding:10px 12px; border:1px solid rgba(255,255,255,.14); border-radius:9px; background:rgba(255,255,255,.035); color:var(--text); font:inherit; font-size:.85rem; font-weight:700; cursor:pointer; text-align:center; }
+.phone-dropdown-options a:hover,.phone-dropdown-options button:hover { background:rgba(255,255,255,.08); border-color:var(--blue-bright); }
+.phone-copy-status { margin:8px 0 0; font-size:.78rem; color:var(--muted); }
+.phone-copy-status:empty { display:none; }
+.phone-dropdown summary:focus-visible,.phone-dropdown-options a:focus-visible,.phone-dropdown-options button:focus-visible { outline:2px solid var(--blue-bright); outline-offset:4px; }
