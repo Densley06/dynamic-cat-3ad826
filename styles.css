@@ -1918,15 +1918,26 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
   .customer-reviews > summary .review-stars { font-size:.8rem; margin-left:0; }
 }
 
-/* Tap the phone number to choose a contact action. */
-.home-page .hero-phone-card.phone-dropdown { display:block; min-width:250px; }
-.phone-dropdown > summary { display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:44px; cursor:pointer; list-style:none; }
-.phone-dropdown > summary::-webkit-details-marker { display:none; }
-.phone-chevron { width:9px; height:9px; margin:0 4px 4px; border-right:2px solid var(--muted); border-bottom:2px solid var(--muted); transform:rotate(45deg); }
-.phone-dropdown[open] .phone-chevron { transform:rotate(225deg); margin-bottom:-4px; }
-.phone-dropdown-options { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding-top:14px; margin-top:10px; border-top:1px solid var(--line-soft); }
-.phone-dropdown-options a,.phone-dropdown-options button { display:flex; align-items:center; justify-content:center; min-height:44px; padding:10px 12px; border:1px solid rgba(255,255,255,.14); border-radius:9px; background:rgba(255,255,255,.035); color:var(--text); font:inherit; font-size:.85rem; font-weight:700; cursor:pointer; text-align:center; }
-.phone-dropdown-options a:hover,.phone-dropdown-options button:hover { background:rgba(255,255,255,.08); border-color:var(--blue-bright); }
-.phone-copy-status { margin:8px 0 0; font-size:.78rem; color:var(--muted); }
-.phone-copy-status:empty { display:none; }
-.phone-dropdown summary:focus-visible,.phone-dropdown-options a:focus-visible,.phone-dropdown-options button:focus-visible { outline:2px solid var(--blue-bright); outline-offset:4px; }
+/* Desktop contact links stay familiar; mobile uses three compact sections. */
+.home-page .hero-phone-card.phone-sections { display:flex; align-items:center; flex-wrap:wrap; gap:10px 14px; }
+.phone-sections .phone-section-call { order:1; }
+.phone-sections .phone-section-text { order:2; }
+.phone-sections .phone-section-call,.phone-sections .phone-section-text {
+  display:inline-flex; align-items:center; justify-content:center; min-height:38px;
+  padding:6px 17px; border:1px solid rgba(255,255,255,.18); border-radius:999px;
+  background:rgba(255,255,255,.055); font-size:.82rem; font-weight:700;
+}
+@media(max-width:620px) {
+  .home-page .hero-phone-card.phone-sections {
+    display:inline-grid; grid-template-columns:auto auto auto; width:fit-content;
+    max-width:100%; padding:0; gap:0; overflow:hidden; border-radius:12px;
+  }
+  .phone-sections .hero-phone-number,.phone-sections .phone-section-text,.phone-sections .phone-section-call {
+    display:flex; align-items:center; justify-content:center; min-height:46px;
+    padding:10px 13px; font-size:.85rem; margin:0; border:0; border-radius:0; background:transparent;
+  }
+  .phone-sections .phone-section-text { order:1; border-left:1px solid rgba(255,255,255,.16); }
+  .phone-sections .phone-section-call { order:2; border-left:1px solid rgba(255,255,255,.16); }
+  .home-page .phone-sections .hero-phone-number { font-size:.9rem; }
+  .phone-sections a:hover { background:rgba(255,255,255,.075); text-decoration:none; }
+}
