@@ -1967,3 +1967,12 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
   .customer-reviews > summary .review-stars { margin-left:auto; font-size:.8rem; letter-spacing:.06em; }
   .customer-reviews > summary::after { margin-left:0; border-color:#f4c45a; flex-shrink:0; }
 }
+
+/* Service shortcuts and an easy way back from the reviews. */
+.package-jump-links { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.package-jump-links a { display:flex; align-items:center; justify-content:center; min-height:48px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:rgba(20,124,255,.055); font-weight:700; text-align:center; }
+.package-jump-links a:hover { background:rgba(20,124,255,.14); }
+#standard,#premium,#correction,#ceramic,#paint-correction { scroll-margin-top:24px; }
+.review-card .review-copy { display:block; overflow:visible; }
+.reviews-close { display:flex; align-items:center; justify-content:center; gap:10px; min-height:44px; margin:22px auto; padding:10px 16px; border:1px solid rgba(244,196,90,.4); border-radius:999px; background:rgba(244,196,90,.05); color:var(--text); font:inherit; font-size:.85rem; font-weight:700; cursor:pointer; }
+.reviews-close span { font-size:1.25rem; line-height:1; }
