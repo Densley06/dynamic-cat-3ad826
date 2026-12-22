@@ -1977,3 +1977,28 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 .reviews-close span { font-size:1.25rem; line-height:1; }
 
 #interior-only,#exterior-only { scroll-margin-top:24px; }
+
+/* Services read as a simple vertical list. */
+.package-jump-links { grid-template-columns:1fr; gap:0; }
+.package-jump-links a { justify-content:space-between; text-align:left; border:0; border-bottom:1px solid var(--line-soft); border-radius:0; background:transparent; padding:14px 0; }
+.package-jump-links a:last-child { border-bottom:0; }
+.package-jump-links a:hover { color:var(--blue-bright); background:transparent; }
+.protection-details { padding:16px 20px; margin-top:20px; border:1px solid var(--line-soft); border-radius:12px; background:var(--panel); }
+.protection-details > summary { min-height:32px; cursor:pointer; font-weight:700; }
+.protection-details p,.protection-details ul { color:var(--muted); font-size:.9rem; }
+.protection-page .coating-card { display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+.protection-page .coating-card h3,.protection-page .coating-card p { margin:0; }
+.protection-page .coating-card .button { margin-top:auto; }
+.protection-page .package-card .protection-details { margin-bottom:20px; padding:12px 0; background:transparent; border-left:0; border-right:0; border-radius:0; }
+.protection-help { text-align:center; border-top:1px solid var(--line-soft); }
+.protection-help p { color:var(--muted); max-width:640px; margin:16px auto 24px; }
+#ceramic-coating,#paint-correction,#wax-protection { scroll-margin-top:24px; }
+.wax-options[open] > summary { margin-bottom:20px; }
+@media(max-width:620px) {
+  .protection-page .booking-hero { gap:22px; padding-bottom:16px; }
+  .protection-page .section { padding-top:28px; padding-bottom:28px; }
+  .protection-page .section-heading h2,.protection-help h2 { font-size:1.7rem; line-height:1.2; }
+  .protection-page .package-card { padding:22px; }
+  .protection-page .booking-note { padding:20px; }
+  .protection-page .coating-card .button { width:100%; }
+}
