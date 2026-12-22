@@ -7,7 +7,7 @@ document.querySelectorAll('.review-toggle').forEach(button => {
   });
 });
 
-document.querySelectorAll('[data-close-reviews]').forEach(button => {
+document.querySelectorAll('[data-close-reviews], [data-close-addons]').forEach(button => {
   button.addEventListener('click', () => {
     const reviews = button.closest('details');
     reviews.open = false;
