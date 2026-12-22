@@ -1941,3 +1941,29 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
   .home-page .phone-sections .hero-phone-number { font-size:.9rem; }
   .phone-sections a:hover { background:rgba(255,255,255,.075); text-decoration:none; }
 }
+
+/* Clear package choices and a roomier mobile contact bar. */
+.phone-section-save { order:3; display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:6px 17px; border:1px solid rgba(255,255,255,.18); border-radius:999px; background:rgba(255,255,255,.055); font-size:.82rem; font-weight:700; }
+.review-heading-copy { display:grid; gap:4px; }
+.review-prompt { display:none; }
+@media(max-width:620px) {
+  .home-page .hero-actions { grid-template-columns:1fr; }
+  .home-page .hero-actions .button-ghost { width:100%; }
+  .home-page .hero-phone-card.phone-sections { display:grid; width:100%; grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr)); }
+  .home-page .phone-sections .hero-phone-number,.home-page .phone-sections .phone-section-text,.home-page .phone-sections .phone-section-call,.home-page .phone-sections .phone-section-save {
+    min-width:0; min-height:52px; padding:12px 5px; font-size:.8rem; border-radius:0; background:transparent;
+  }
+  .home-page .phone-sections .hero-phone-number { font-size:clamp(.7rem,2.9vw,.95rem); }
+  .home-page .phone-sections .phone-section-save { order:3; border:0; border-left:1px solid rgba(255,255,255,.16); }
+  .size-pricing { border:1px solid var(--line-soft); border-radius:12px; padding:0 16px; background:rgba(255,255,255,.025); }
+  .size-pricing > summary { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 0; list-style:none; }
+  .size-pricing > summary::-webkit-details-marker { display:none; }
+  .pricing-chevron { width:8px; height:8px; margin:0 3px 4px; border-right:2px solid var(--muted); border-bottom:2px solid var(--muted); transform:rotate(45deg); flex-shrink:0; }
+  .size-pricing[open] .pricing-chevron { transform:rotate(225deg); margin-bottom:-4px; }
+  .customer-reviews { border:1px solid rgba(244,196,90,.4); border-radius:14px; background:linear-gradient(120deg,rgba(244,196,90,.075),rgba(244,196,90,.015)); padding:0 16px; }
+  .customer-reviews > summary { min-height:86px; gap:8px 14px; padding:18px 0; }
+  .customer-reviews > summary strong { font-size:1.1rem; }
+  .review-prompt { display:block; font-size:.75rem; font-weight:400; color:var(--muted); }
+  .customer-reviews > summary .review-stars { margin-left:auto; font-size:.8rem; letter-spacing:.06em; }
+  .customer-reviews > summary::after { margin-left:0; border-color:#f4c45a; flex-shrink:0; }
+}

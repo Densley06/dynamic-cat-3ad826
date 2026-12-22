@@ -221,8 +221,8 @@
     const service = getValue("service");
     const help = {
       "Not sure yet": "Not sure? We’ll help you choose.",
-      "Standard Detail": "Everyday interior + exterior cleaning. From $150 for sedans.",
-      "Premium Detail": "Deeper cleaning, extraction and upgraded protection. From $225 for sedans.",
+      "Standard Detail": "Basic detail: interior + exterior cleaning for everyday dirt. Choose Standard for routine upkeep without shampoo or extraction. From $150 for sedans.",
+      "Premium Detail": "Deep detail: everything in Standard, plus fabric shampoo and extraction where suitable, stain and odor treatment, and upgraded exterior protection. From $225 for sedans.",
       "Interior Only": "Interior cleaning from $120 for sedans. Shampoo and extraction can be added.",
       "Exterior Only": "Exterior wash, wheels and tires. From $60 for sedans.",
       "Custom Request": "Describe what you need below.",
